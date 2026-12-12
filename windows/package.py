@@ -112,11 +112,68 @@ def notices(bundle, inno):
     check("unlawful programs" in terms[start:end], "Termini Microsoft incompleti")
     write(dest / "Microsoft.txt",
           "DSC Processing Engine - Early Access gratuito\n\n"
-          "Condizioni per il codice Microsoft incluso nel runtime Windows di Python.\n"
+          "Condizioni per il codice Microsoft incluso in Python e nelle librerie Visual C++ redistribuite.\n"
           "Le licenze degli altri componenti sono disponibili nella cartella licenses.\n\n"
+          "Solo per i componenti Microsoft distribuiti con il programma valgono anche le condizioni "
+          "Microsoft Visual C++ v14. Non modificare i file Microsoft o i relativi avvisi. "
+          "La licenza GPL del motore non concede diritti sul codice Microsoft.\n"
+          "https://visualstudio.microsoft.com/license-terms/vs2026-ga-visualcpp-v14-redist-runtime/\n\n"
           + terms[start:end].strip() + "\n")
     for name in ("README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"):
         shutil.copyfile(HERE.parent / name, bundle / name)
+
+
+
+def runtime(bundle, origins, work):
+    """Use only the original signed Microsoft files, including under wheel aliases."""
+    import os
+    import struct
+    import zipfile
+    vendor = HERE.parent / "build" / "upstream"
+    vc = vendor / "VC_redist.x64.exe"
+    ipp = vendor / "ippicv_2022.2.0_win_intel64_20250730_general.zip"
+    check(digest(vc).hexdigest() == "7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835",
+          "Expected Microsoft VC++ x64 14.52.37025.0")
+    check(digest(ipp).hexdigest() == "56c7bada1067982afd5dd43636f8a9b5a5b80447ec452b754252168cde9d8be8",
+          "Expected IPPICV 2022.2.0 archive")
+    with zipfile.ZipFile(ipp) as archive:
+        for name in ['EULA.rtf', 'third-party-programs.txt']:
+            (bundle / 'licenses' / ('Intel-IPP-2022.2.0-'+name)).write_bytes(
+                archive.read('ippicv_win/'+name))
+    # Specific to the SHA-256 pinned Burn installer. Never run it on the build PC.
+    folder = work / "redist"
+    folder.mkdir()
+    raw = vc.read_bytes()
+    offset = 629944
+    check(raw[offset:offset+4] == b"MSCF", "Expected signed distribution cabinet")
+    size = struct.unpack_from("<I", raw, offset+8)[0]
+    cab = folder / "runtime.cab"
+    cab.write_bytes(raw[offset:offset+size])
+    seven = Path(os.environ["ProgramFiles"]) / "7-Zip" / "7z.exe"
+    for package, pattern in [(cab, "a4"), (folder / "a4", "*dll_amd64")]:
+        subprocess.run([seven, "x", package, "-o"+str(folder), pattern, "-y"], check=True,
+                       stdout=subprocess.DEVNULL)
+    trusted = {
+        'msvcp140_2.dll': '04F59EF26E5B13B0CACF3EB23B4CB31BB6EB6F82D488BB9621787F9FD291A95E',
+        'msvcp140.dll': 'DC1A23807996FA7876A73DF67568E1D447E11C100BDCD55BD93C16102B342264',
+        'vcomp140.dll': 'D5EF4BE381928612D118ADA9AA8700BD2E23D46ABE1124D7EC716897CF1B2012',
+        'vcruntime140_1.dll': '6355AE86DA8AA1AE02ABD22DEC90EF1CF84157EB208312380674DFE056912A47',
+        'vcruntime140.dll': '79FFF492268D30DD8A9B0D36AD40F9FB1128FE9C94F3B1FB5059F31A38584055',
+    }
+    # The unmodified Microsoft msvcp140_2 also needs msvcp140 under its original name.
+    targets = {bundle / '_internal/msvcp140.dll':'msvcp140.dll'}
+    for dest in origins:
+        if dest.suffix.lower() == ".dll":
+            name = dest.stem.lower().split("-")[0]+".dll"
+            if name in trusted:
+                targets[dest] = name
+    check(len(targets) == 7 and set(targets.values()) == set(trusted), "Unexpected VC++ dependencies")
+    for dest, key in targets.items():
+        dll = folder / (key+'_amd64')
+        check(digest(dll).hexdigest().upper() == trusted[key], "Bad upstream DLL "+key)
+        shutil.copyfile(dll, dest)
+        check(digest(dest).digest() == digest(dll).digest(), "Copy mismatch "+key)
+        origins[dest] = 'Microsoft VC++ 14.52.37025.0/'+key
 
 
 def manifest(bundle, origins):
@@ -145,6 +202,7 @@ def package(work, inno):
     bundle = work / "bundle/DSCProcessingEngine"
     origins = audit(work, bundle)
     notices(bundle, inno)
+    runtime(bundle, origins, work)
     manifest(bundle, origins)
     subprocess.run([bundle / "DSCProcessingEngine.exe", "--self-test"], check=True, timeout=100, cwd=work)
     print("Verifica EXE superata, inclusi Quick, ORB, SIFT, PyCOLMAP e bridge HTTP.")
