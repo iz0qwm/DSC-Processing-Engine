@@ -58,3 +58,12 @@ The build checks binary origins, writes `MANIFEST.csv` and runs `DSCProcessingEn
 Copyright © 2026 Drone Sky Check. The engine sources, including DSC Plane Sweep CPU v1 and the packaging scripts, are free software under [GNU GPL version 3 or later](LICENSE) (SPDX `GPL-3.0-or-later`), without warranty. Le dipendenze conservano le proprie licenze. See [Third-party notices](THIRD-PARTY-NOTICES.md) and [upstream references](licenses/SOURCES.md).
 
 SPQR, Copyright 2008-2016 by Timothy A. Davis. All Rights Reserved. GNU GPL version 2 or later. Used by permission. Availability [SuiteSparse](http://www.suitesparse.com). [Full notice](licenses/SPQR.txt).
+
+### Windows 0.5.1 RC2
+
+Prima della build su Windows occorrono 7-Zip x64 in Program Files e i due archivi originali in `build/upstream/`. Verificare che gli hash corrispondano a `windows/package.py`. I pacchetti non vanno eseguiti. Servono per estrarre le DLL Microsoft firmate e le condizioni Intel della versione effettiva.
+
+Before building, install 7-Zip x64 under Program Files and place these two original archives in `build/upstream/`. Exact SHA-256 values are pinned in `windows/package.py`. Do not run these packages. The build extracts the signed, unmodified Microsoft DLLs and Intel license files.
+
+- [VC_redist.x64.exe](https://aka.ms/vc14/vc_redist.x64.exe) 14.52.37025.0. The official download link tracks the latest version and may change.
+- [ippicv_2022.2.0_win_intel64_20250730_general.zip](https://raw.githubusercontent.com/opencv/opencv_3rdparty/c934a2a15a6df020446ac3dfa07e3acf72b63a8f/ippicv/ippicv_2022.2.0_win_intel64_20250730_general.zip)

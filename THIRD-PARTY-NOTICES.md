@@ -60,3 +60,9 @@ Registry versions below describe the pinned upstream recipes. They are not indep
 ## Binary distribution
 
 The Microsoft VC++ DLLs in third-party wheels require a [redistribution rights check](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files). The OpenCV wheel also includes Intel binary-only terms, including restrictions on modification and reverse engineering. Verify the applicable version and compatibility before offering a combined executable. The DSC source license grants no additional rights over those files.
+
+## Windows candidate 2
+
+The final VC++ files (including aliases required by the wheel import tables) come from Microsoft VC++ 14.52.37025.0 x64 without binary modifications. See the [Microsoft distributable list](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution), [Community terms](https://visualstudio.microsoft.com/license-terms/vs2026-ga-community/) and [runtime terms](https://visualstudio.microsoft.com/license-terms/vs2026-ga-visualcpp-v14-redist-runtime/). These components remain subject to Microsoft terms only.
+
+The Intel IPPICV version actually reported by this OpenCV build is 2022.2.0. See licenses/Intel-IPP-2022.2.0-EULA.rtf and licenses/Intel-IPP-2022.2.0-third-party-programs.txt in the installer. These files supplement the original wheel documentation. Intel Simplified Software License, October 2022. No additional permission to combine Intel binary code with GPL code is implied.
