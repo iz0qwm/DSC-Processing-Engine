@@ -1,0 +1,41 @@
+# Upstream notices
+
+License references, not a claim that every upstream version can be inferred from DLL filenames. Turbo-notice is the license header only. The Windows build also collects notices directly from the installed distributions.
+
+- [Boost.txt](https://github.com/boostorg/boost/blob/boost-1.92.0/LICENSE_1_0.txt) · blob `36b7cd93cdfbac762f5be4c6ce276df2ea6305c2`
+- [libjpeg.txt](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.2.0/LICENSE.md) · blob `37a489b245eeb16c9ad8fae217b54f07ca00a65c`
+- [IJG.txt](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.2.0/README.ijg) · blob `dbf8070cac812bcfd7eb4d407062919f69c777c8`
+- [OpenBLAS.txt](https://github.com/OpenMathLib/OpenBLAS/blob/v0.3.33/LICENSE) · blob `22745000fc9132da66655b83e0a1659155db4f51`
+- [gflags.txt](https://github.com/gflags/gflags/blob/v2.2.2/COPYING.txt) · blob `d15b0c24134de8ce0185ac22cb2dd96e23911fab`
+- [glog.txt](https://github.com/google/glog/blob/v0.7.1/COPYING) · blob `ac95ad875aac6373f8f6092109da031f16de607b`
+- [OpenImageIO.txt](https://github.com/AcademySoftwareFoundation/OpenImageIO/blob/v3.1.14.0/LICENSE.md) · blob `261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64`
+- [OpenColorIO.txt](https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/v2.5.0/LICENSE) · blob `a934d463c1526d2dfe3ba72fb18f1e455d416995`
+- [OpenEXR.txt](https://github.com/AcademySoftwareFoundation/openexr/blob/v3.4.0/LICENSE.md) · blob `b2a016ed195d6493eaa8db7251dc83fba466d223`
+- [Imath.txt](https://github.com/AcademySoftwareFoundation/Imath/blob/v3.2.0/LICENSE.md) · blob `dacc46189661add662b43a94709d77920af9248e`
+- [OpenJPH.txt](https://github.com/aous72/OpenJPH/blob/0.31.0/LICENSE) · blob `d403b9c7ed63d42bb1c08c2d5170317d0651f902`
+- [libdeflate.txt](https://github.com/ebiggers/libdeflate/blob/master/COPYING) · blob `9b620b3c1907154089e3c49c16520abe56d9f80a`
+- [yaml-cpp.txt](https://github.com/jbeder/yaml-cpp/blob/0.8.0/LICENSE) · blob `991fdbbe7d3d039b1156828ff923a8fb5079cedd`
+- [Expat.txt](https://github.com/libexpat/libexpat/blob/R_2_8_3/expat/COPYING) · blob `c6d184a8aae845ce7bf4d195b214d8244d457f8f`
+- [curl.txt](https://github.com/curl/curl/blob/curl-8_21_0/COPYING) · blob `2f71d999a9c8816b9ed595fbae9c9a7b6b7ad039`
+- [OpenSSL.txt](https://github.com/openssl/openssl/blob/openssl-3.6.3/LICENSE.txt) · blob `49cc83d2ee29d13453188217f0e4edd70c7f842f`
+- [png.txt](https://github.com/pnggroup/libpng/blob/v1.6.58/LICENSE) · blob `1b765ae9f96abea77d3d9a88c543e3b5f4725813`
+- [xz.txt](https://github.com/tukaani-project/xz/blob/v5.8.3/COPYING) · blob `ef3371389d7d45db6593a146fd9e027347f3122c`
+- [zlib.txt](https://github.com/madler/zlib/blob/v1.3.2/LICENSE) · blob `b7a69d058e616651eae27b3f90c0b7fd36c099b2`
+- [LAPACK.txt](https://github.com/Reference-LAPACK/lapack/blob/master/LICENSE) · blob `8d59524fac5f386fd03a070dc75662452852c8a1`
+- [winpthreads.txt](https://github.com/mingw-w64/mingw-w64/blob/master/mingw-w64-libraries/winpthreads/COPYING) · blob `3507701238b798b1ddbf4d5ffe16f285f4458963`
+- [quadmath.txt](https://github.com/gcc-mirror/gcc/blob/releases/gcc-15.2.0/libquadmath/COPYING.LIB) · blob `ae23fcfda2da8599b52baff4c257847205d78c56`
+- [GCC-exception.txt](https://github.com/gcc-mirror/gcc/blob/releases/gcc-15.2.0/COPYING.RUNTIME) · blob `e1b3c69c179dfaff5744ea4bf853e6b0d90c9ef9`
+- [tiff.txt](https://github.com/libsdl-org/libtiff/blob/master/LICENSE.md) · blob `12d5ef231021c5da19f3b5af44192fb6f4184542`
+- [SuiteSparse.txt](https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.13.0/LICENSE.txt) · blob `722cb63d0b22b92beaaa2d64bba8c268c28765e4`
+- [Tcl.txt](https://github.com/tcltk/tcl/blob/core-8-6-15/license.terms) · blob `d8049cd9e7ca055f7e584a76f88861a294b30c9c`
+- [OpenCV.txt](https://github.com/opencv/opencv/blob/4.13.0/LICENSE) · blob `d645695673349e3947e8e5ae42332d0ac3164cd7`
+- [pybind11.txt](https://github.com/pybind/pybind11/blob/master/LICENSE) · blob `e466b0dfda14f3a7c8ece512937eb99c8b7b6d68`
+- [CHOLMOD.txt](https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.13.0/CHOLMOD/Doc/License.txt) · blob `902cfa7341ee950d720ed3900b3bed729579f2b5`
+- [SPQR.txt](https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.13.0/SPQR/Doc/License.txt) · blob `e54dd99ed7a3573d906c7e3f7606e24cc7082eb4`
+- [AMD.txt](https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.13.0/AMD/Doc/License.txt) · blob `561b8655797cdd0e1053057136103923f1f5d3aa`
+- [CAMD.txt](https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.13.0/CAMD/Doc/License.txt) · blob `c8d07ca07d3d3495cf0948cfcbcb0ed6cd643a78`
+- [CCOLAMD.txt](https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.13.0/CCOLAMD/Doc/License.txt) · blob `66bb848dcfec98ce6a8a37c4131596a1d8dacad0`
+- [COLAMD.txt](https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.13.0/COLAMD/Doc/License.txt) · blob `6abd8a41cd8f741bcceadbffd6eb0ffa2ef19bf0`
+- [Ceres.txt](https://github.com/ceres-solver/ceres-solver/blob/2.2.0/LICENSE) · blob `b5d967ca7c9755ccf61248c9ca8b4a573941d551`
+- [COLMAP.txt](https://github.com/colmap/colmap/blob/4.2.1/COPYING.txt) · blob `868e5accaf67f8fa58e7728b46634b0be7be16e9`
+- [Turbo-notice.txt](https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.2.0/src/turbojpeg.h) · blob `9255aee9b8b008dc0b0f5bcfdb835435fda5e83c`
